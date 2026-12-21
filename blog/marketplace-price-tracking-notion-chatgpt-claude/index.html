@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to Track Prices on Amazon, Flipkart and Myntra Daily (Notion + AI) · Tiny Launch Machine</title>
+  <meta name="description" content="How we check 106 Amazon listings plus Flipkart and Myntra against our final pricing every day, using Notion as a second brain with ChatGPT and Claude.">
+  <meta name="author" content="Kaushal Sharma">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tiny Launch Machine">
+  <meta property="og:title" content="How we track marketplace prices every day with Notion, ChatGPT and Claude">
+  <meta property="og:description" content="Prices, tags and coupons change on Amazon, Flipkart and Myntra without anyone telling you. Here is the Notion setup we use to catch every change.">
+  <meta property="og:url" content="https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/">
+  <meta property="og:image" content="https://tinylaunchmachine.com/assets/blog/marketplace-price-tracker-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:video" content="https://tinylaunchmachine.com/assets/video/blog/marketplace-price-tracker.mp4">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:modified_time" content="2026-12-21">
+  <meta property="article:author" content="Kaushal Sharma">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/logo/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/logo/monogram-favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <script src="/main.js?v=4" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/#post",
+        "headline": "How we track prices on Amazon, Flipkart and Myntra every day with Notion, ChatGPT and Claude",
+        "description": "How we check 106 Amazon listings plus Flipkart and Myntra against our final pricing every day, using Notion as a second brain with ChatGPT and Claude.",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "inLanguage": "en-IN",
+        "mainEntityOfPage": "https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/",
+        "image": "https://tinylaunchmachine.com/assets/blog/marketplace-price-tracker-og.png",
+        "keywords": ["marketplace price tracking", "Amazon Flipkart Myntra price monitoring", "Notion second brain", "ChatGPT and Claude workflow", "MRP mismatch", "D2C marketplace operations"],
+        "author": {
+          "@type": "Person",
+          "@id": "https://tinylaunchmachine.com/#kk",
+          "name": "Kaushal Sharma",
+          "alternateName": "KK",
+          "jobTitle": "Founder & CEO, Travel Likes Me",
+          "url": "https://tinylaunchmachine.com/",
+          "sameAs": ["https://www.linkedin.com/in/kaushal-sharma-3a0737102/", "https://www.instagram.com/kk_noticed.in/"]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://tinylaunchmachine.com/#org",
+          "name": "Tiny Launch Machine",
+          "url": "https://tinylaunchmachine.com/",
+          "logo": { "@type": "ImageObject", "url": "https://tinylaunchmachine.com/assets/logo/profile-picture-1080.png" }
+        },
+        "video": { "@id": "https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/#video" }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/#video",
+        "name": "Nobody tells you when your prices change on marketplaces",
+        "description": "KK explains how ChatGPT and Claude share one Notion workspace to check Amazon, Flipkart and Myntra listings every day and flag price changes to the team on Slack.",
+        "thumbnailUrl": "https://tinylaunchmachine.com/assets/video/blog/marketplace-price-tracker-poster.webp",
+        "contentUrl": "https://tinylaunchmachine.com/assets/video/blog/marketplace-price-tracker.mp4",
+        "uploadDate": "2026-12-21",
+        "duration": "PT41S",
+        "inLanguage": "en-IN",
+        "transcript": "Nobody tells you when your prices change on marketplaces. Honestly, on Amazon, Flipkart and Myntra, a price or a coupon can quietly change, and somebody has to check every listing every day. So for me, Notion is literally the second brain. ChatGPT and Claude hand work to each other there, each doing what it's good at, and because Claude can't open Amazon, ChatGPT checks a hundred and six Amazon listings and writes it into Notion, then Claude reads that, checks Flipkart and Myntra, and builds one dashboard for my team on Slack, where any big change from our pricing gets highlighted. If you sell on more than one marketplace or have a lot of listings, comment the word AI, and I'll send you the whole Notion setup."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tinylaunchmachine.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tinylaunchmachine.com/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Marketplace price tracking with Notion, ChatGPT and Claude" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do prices change on Amazon, Flipkart and Myntra without the seller changing them?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Marketplaces run their own sale events, coupons and price rules, and listings can also be edited by team members, partners or bulk uploads. Nobody sends the seller an alert when the live price, MRP, tag or coupon stops matching the price the brand decided on, so the only way to know is to check every listing against your own price sheet." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use ChatGPT for Amazon and Claude for Flipkart and Myntra?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In our setup, Claude can't open Amazon product pages, so ChatGPT checks all 106 of our Amazon listings and writes the results into Notion. Claude reads those results, checks Flipkart and Myntra itself, and builds the combined dashboard. Each tool does the part it is good at." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does 'Notion as a second brain' mean for an ecommerce team?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It means one shared Notion workspace that holds the instructions, the listing details and a task queue. Both AI tools read from it and write to it, so they can hand work to each other without a person copying results from one chat to another." }
+          },
+          {
+            "@type": "Question",
+            "name": "What should a daily marketplace price check compare?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Compare each live listing with your finalised pricing: the selling price, the MRP, the tags or badges shown on the listing, and the coupons or offers attached to it. Flag only the big changes, so the team sees what needs fixing first." }
+          },
+          {
+            "@type": "Question",
+            "name": "What tools does this setup use?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Four tools and one sheet: Notion as the shared workspace, ChatGPT for Amazon, Claude for Flipkart, Myntra and the dashboard, and Slack to alert the team. The finalised pricing sheet is the source of truth every listing is compared against." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a class="nav__logo" href="/" aria-label="Tiny Launch Machine home">
+        <picture>
+          <source media="(max-width: 359px)" srcset="/assets/logo/monogram-favicon.svg">
+          <source media="(prefers-color-scheme: dark)" srcset="/assets/logo/logo-on-dark-transparent.svg">
+          <img src="/assets/logo/logo-on-light-transparent.svg" alt="Tiny Launch Machine" width="1047" height="425">
+        </picture>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="/#route">Route</a>
+        <a href="/#proof">Proof</a>
+        <a href="/#sourcing">Sourcing</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="/#book">Book a call</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="wrap crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li aria-current="page">Marketplace price tracking</li>
+      </ol>
+    </nav>
+
+    <article class="wrap post">
+      <header class="post__head">
+        <p class="label">Marketplace operations</p>
+        <h1 class="post__title">How we track prices on Amazon, Flipkart and Myntra every day with Notion, ChatGPT and Claude</h1>
+        <p class="post__meta">
+          <span>By <strong>Kaushal Sharma (KK)</strong>, Founder &amp; CEO of Travel Likes Me</span>
+          <span>Published <time datetime="2026-12-21">21 Dec 2026</time></span>
+          <span>Last updated <time datetime="2026-12-21">21 Dec 2026</time></span>
+          <span>6 min read</span>
+        </p>
+      </header>
+
+      <div class="post__layout">
+        <div class="prose">
+          <div class="answer">
+            <p class="label">The short answer</p>
+            <p>We check every marketplace listing against our final pricing every day. Notion is the shared "second brain": ChatGPT checks our 106 Amazon listings and writes the results into Notion, Claude reads them, checks Flipkart and Myntra, and builds one dashboard. Any big change from our pricing gets flagged to the team on Slack.</p>
+          </div>
+
+          <p>Nobody tells you when your prices change on marketplaces. On Amazon, Flipkart and Myntra, a price, a tag or a coupon on one of your listings can change quietly, and the marketplace does not send you a message about it. If you sell on more than one marketplace, someone has to check every listing, every day.</p>
+          <p>At Travel Likes Me we sell travel gear on all three. Checking by hand was never going to last, so we built a small system where two AI tools share the work through Notion. This post explains what we check, how the work is split, and what the team actually sees.</p>
+
+          <h2 id="why">Why do marketplace prices change without telling you?</h2>
+          <p>A marketplace listing is not fully in your hands. Sale events, coupons, badges and price rules sit on the marketplace's side, and listings can also be touched by team members or bulk uploads. The marketplace does not compare the live listing with the price your brand decided on. That comparison is your job.</p>
+          <p>The risk is simple: a wrong MRP, a missing coupon or an old price can sit on a live listing for days before anyone notices.</p>
+
+          <h2 id="what">What does a daily marketplace price check compare?</h2>
+          <p>Every listing is checked against one source of truth: our finalised pricing sheet. These are the four things we compare.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">What we check</th><th scope="col">Compared against</th><th scope="col">Why it matters</th></tr></thead>
+              <tbody>
+                <tr><td>Selling price</td><td>Final price in our sheet</td><td>The price the customer actually pays</td></tr>
+                <tr><td>MRP</td><td>MRP in our sheet</td><td>A wrong MRP changes the discount the listing shows</td></tr>
+                <tr><td>Tags and badges</td><td>The sale tags we planned</td><td>Shows whether a listing is in the right sale event</td></tr>
+                <tr><td>Coupons and offers</td><td>The coupons we set up</td><td>A missing or extra coupon changes the final price</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="notion">How does Notion work as a second brain for AI tools?</h2>
+          <p>For me, Notion is literally the second brain. It holds one shared page with the instructions, a table of listing details, and an <strong>AI Task Queue</strong>: one row per request, with who it is from and which project it belongs to.</p>
+          <p>Because ChatGPT and Claude both read from and write to the same Notion workspace, they can hand tasks to each other without anyone copying results from one chat window to another.</p>
+          <figure class="shot">
+            <img src="/assets/blog/notion-ai-task-queue.webp" alt="Notion AI Task Queue page with task rows handed between ChatGPT and Claude, with From and Project columns" width="1000" height="590" loading="lazy">
+            <figcaption>The AI Task Queue in Notion. Each row is a handoff between ChatGPT and Claude.</figcaption>
+          </figure>
+
+          <h2 id="split">How do ChatGPT and Claude split the work?</h2>
+          <p>Each tool does the part it is good at. Claude can't open Amazon pages, so Amazon goes to ChatGPT, and Claude handles the rest.</p>
+          <ol class="steps">
+            <li><strong>ChatGPT checks Amazon.</strong> It goes through all 106 of our Amazon listings and compares each one with our final pricing.</li>
+            <li><strong>ChatGPT writes the results into Notion.</strong> Every listing's result lands in the shared Notion table.</li>
+            <li><strong>Claude reads the Notion results.</strong> It picks up where ChatGPT stopped, from the same workspace.</li>
+            <li><strong>Claude checks Flipkart and Myntra.</strong> Same comparison, same price sheet.</li>
+            <li><strong>Claude builds one dashboard and flags it on Slack.</strong> All three marketplaces in one view, with any big change from our pricing highlighted for the team.</li>
+          </ol>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Marketplace</th><th scope="col">Checked by</th><th scope="col">Results go to</th></tr></thead>
+              <tbody>
+                <tr><td>Amazon (106 listings)</td><td>ChatGPT</td><td>Notion table</td></tr>
+                <tr><td>Flipkart</td><td>Claude</td><td>Dashboard</td></tr>
+                <tr><td>Myntra</td><td>Claude</td><td>Dashboard</td></tr>
+                <tr><td>All three, combined</td><td>Claude</td><td>Dashboard, flagged on Slack</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="dashboard">What does the team see on the dashboard?</h2>
+          <p>The team does not read every row. They see the listings that need action, with what is wrong and what it should be. Here is a real example from our dashboard: our 44L Skyroam bag on Myntra was showing an MRP of ₹14,999, while our sheet says ₹8,999.</p>
+          <figure class="shot">
+            <img src="/assets/blog/marketplace-tracker-dashboard-flag.webp" alt="Dashboard row for the 44L Skyroam bag on Myntra showing ₹6,304 with MRP ₹14,999, flagged with the note MRP should be ₹8,999" width="1000" height="660" loading="lazy">
+            <figcaption>A flagged Myntra listing: the live MRP doesn't match our sheet, so the dashboard says what it should be.</figcaption>
+          </figure>
+          <p>That one line tells the team exactly what to fix, on which marketplace, without anyone opening a spreadsheet.</p>
+
+          <h2 id="lesson">What I noticed building this</h2>
+          <p>The AI tools were not the hard part. Giving them one shared place to read from and write to was. Once ChatGPT and Claude both worked from the same Notion workspace, splitting the marketplaces between them became easy, and the daily check stopped depending on someone remembering to do it.</p>
+
+          <h2 id="faq">Frequently asked questions</h2>
+          <div class="faq-inline">
+            <details>
+              <summary>Why do prices change on Amazon, Flipkart and Myntra without the seller changing them?</summary>
+              <p>Marketplaces run their own sale events, coupons and price rules, and listings can also be edited by team members, partners or bulk uploads. Nobody sends the seller an alert when the live price, MRP, tag or coupon stops matching the price the brand decided on, so the only way to know is to check every listing against your own price sheet.</p>
+            </details>
+            <details>
+              <summary>Why use ChatGPT for Amazon and Claude for Flipkart and Myntra?</summary>
+              <p>In our setup, Claude can't open Amazon product pages, so ChatGPT checks all 106 of our Amazon listings and writes the results into Notion. Claude reads those results, checks Flipkart and Myntra itself, and builds the combined dashboard. Each tool does the part it is good at.</p>
+            </details>
+            <details>
+              <summary>What does 'Notion as a second brain' mean for an ecommerce team?</summary>
+              <p>It means one shared Notion workspace that holds the instructions, the listing details and a task queue. Both AI tools read from it and write to it, so they can hand work to each other without a person copying results from one chat to another.</p>
+            </details>
+            <details>
+              <summary>What should a daily marketplace price check compare?</summary>
+              <p>Compare each live listing with your finalised pricing: the selling price, the MRP, the tags or badges shown on the listing, and the coupons or offers attached to it. Flag only the big changes, so the team sees what needs fixing first.</p>
+            </details>
+            <details>
+              <summary>What tools does this setup use?</summary>
+              <p>Four tools and one sheet: Notion as the shared workspace, ChatGPT for Amazon, Claude for Flipkart, Myntra and the dashboard, and Slack to alert the team. The finalised pricing sheet is the source of truth every listing is compared against.</p>
+            </details>
+          </div>
+
+          <div class="author">
+            <p class="label">About the author</p>
+            <p class="author__name">Kaushal Sharma (KK)</p>
+            <p>Founder &amp; CEO of Travel Likes Me, which sells travel gear on Amazon, Flipkart, Myntra and its own store. Through Tiny Launch Machine, he helps founders research, source and launch products. <a class="quiet" href="https://www.linkedin.com/in/kaushal-sharma-3a0737102/" target="_blank" rel="noopener">LinkedIn</a> · <a class="quiet" href="https://www.instagram.com/kk_noticed.in/" target="_blank" rel="noopener">@kk_noticed.in</a></p>
+          </div>
+
+          <section class="post-cta" aria-labelledby="cta-title">
+            <h2 id="cta-title">Selling on more than one marketplace?</h2>
+            <p>Tell me which marketplaces you sell on and how many listings you have. On a free 30-minute call we can look at how to keep your prices in check.</p>
+            <div class="btn-row">
+              <a class="btn btn--lemon" href="/#book">Book a free 30-min call</a>
+              <a class="btn btn--secondary" href="/#query">Send a query</a>
+            </div>
+          </section>
+        </div>
+
+        <aside class="post__aside" aria-labelledby="reel-title">
+          <figure class="reel">
+            <p class="label" id="reel-title">Watch the 41-second version</p>
+            <video controls playsinline preload="none" width="720" height="1280"
+              poster="/assets/video/blog/marketplace-price-tracker-poster.webp"
+              aria-describedby="reel-transcript">
+              <source src="/assets/video/blog/marketplace-price-tracker.mp4" type="video/mp4">
+            </video>
+            <figcaption>KK on how ChatGPT and Claude share one Notion workspace to track marketplace prices.</figcaption>
+            <div class="reel__links">
+              <a class="quiet" href="https://www.instagram.com/reel/DhNl28LBE7N/" target="_blank" rel="noopener">Watch on Instagram</a>
+              <a class="quiet" href="https://www.facebook.com/reel/29570518645947851/" target="_blank" rel="noopener">Watch on Facebook</a>
+            </div>
+            <details class="transcript" id="reel-transcript">
+              <summary>Read the transcript</summary>
+              <p>Nobody tells you when your prices change on marketplaces. Honestly, on Amazon, Flipkart and Myntra, a price or a coupon can quietly change, and somebody has to check every listing every day. So for me, Notion is literally the second brain. ChatGPT and Claude hand work to each other there, each doing what it's good at, and because Claude can't open Amazon, ChatGPT checks a hundred and six Amazon listings and writes it into Notion, then Claude reads that, checks Flipkart and Myntra, and builds one dashboard for my team on Slack, where any big change from our pricing gets highlighted. If you sell on more than one marketplace or have a lot of listings, comment the word AI, and I'll send you the whole Notion setup.</p>
+            </details>
+          </figure>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="/assets/logo/logo-on-dark-transparent.svg">
+          <img class="footer__logo" src="/assets/logo/logo-on-light-transparent.svg" alt="Tiny Launch Machine" width="1047" height="425" loading="lazy">
+        </picture>
+        <p class="small muted footer__bio">Kaushal Sharma, Founder &amp; CEO of Travel Likes Me. Has taken products from zero to one several times, and knows what to do and what not to do. Helps founders launch and scale.</p>
+      </div>
+      <ul class="footer__links">
+        <li><span class="label">Email</span><a class="quiet" href="mailto:contact@travellikesme.com">contact@travellikesme.com</a></li>
+        <li><span class="label">LinkedIn</span><a class="quiet" href="https://www.linkedin.com/in/kaushal-sharma-3a0737102/" target="_blank" rel="noopener">Kaushal Sharma</a></li>
+        <li><span class="label">Instagram</span><a class="quiet" href="https://www.instagram.com/kk_noticed.in/" target="_blank" rel="noopener">@kk_noticed.in</a></li>
+        <li><span class="label">Blog</span><a class="quiet" href="/blog/">Read the blog</a></li>
+        <li><span class="label">Based in</span>India</li>
+      </ul>
+    </div>
+    <div class="wrap footer__bottom small muted">
+      <p>© <span data-year>2026</span> Tiny Launch Machine</p>
+      <p><a class="quiet" href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <div class="mbar" aria-label="Quick contact">
+    <a class="btn btn--primary" href="/#book">Book a call</a>
+    <a class="btn btn--secondary" href="https://wa.me/919836566665?text=Hi%20KK%2C%20I%20read%20your%20marketplace%20price%20tracking%20post" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</body>
+</html>
