@@ -115,6 +115,11 @@
           },
           {
             "@type": "Question",
+            "name": "Does anyone have to run the tracker every day?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. ChatGPT and Claude each run on a schedule. ChatGPT checks Amazon first and writes into Notion, then Claude picks it up, checks Flipkart and Myntra, and posts the alert on Slack. If ChatGPT’s results are missing, Claude says so in the alert instead of using old data as new." }
+          },
+          {
+            "@type": "Question",
             "name": "What tools does this setup use?",
             "acceptedAnswer": { "@type": "Answer", "text": "Four tools and one sheet: Notion as the shared workspace, ChatGPT for Amazon, Claude for Flipkart, Myntra and the dashboard, and Slack to alert the team. The finalised pricing sheet is the source of truth every listing is compared against." }
           }
@@ -171,11 +176,13 @@
         <div class="prose">
           <div class="answer">
             <p class="label">The short answer</p>
-            <p>We check every marketplace listing against our final pricing every day. Notion is the shared "second brain": ChatGPT checks our 106 Amazon listings and writes the results into Notion, Claude reads them, checks Flipkart and Myntra, and builds one dashboard. Any big change from our pricing gets flagged to the team on Slack.</p>
+            <p>We check every marketplace listing against our final pricing every day. Notion is the shared "second brain": ChatGPT checks our 106 Amazon listings and writes the results into Notion, Claude reads them, checks Flipkart and Myntra, and builds one dashboard. Any big change from our pricing gets flagged to the team on Slack. It all runs on a schedule, so nobody on the team has to start it.</p>
           </div>
 
           <p>Nobody tells you when your prices change on marketplaces. On Amazon, Flipkart and Myntra, a price, a tag or a coupon on one of your listings can change quietly, and the marketplace does not send you a message about it. If you sell on more than one marketplace, someone has to check every listing, every day.</p>
           <p>At Travel Likes Me we sell travel gear on all three. Checking by hand was never going to last, so we built a small system where two AI tools share the work through Notion. This post explains what we check, how the work is split, and what the team actually sees.</p>
+
+          <p><strong>Want to build the same thing?</strong> The <a href="/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/">step-by-step setup guide</a> has the Notion structure and the exact instructions we give ChatGPT and Claude.</p>
 
           <h2 id="why">Why do marketplace prices change without telling you?</h2>
           <p>A marketplace listing is not fully in your hands. Sale events, coupons, badges and price rules sit on the marketplace's side, and listings can also be touched by team members or bulk uploads. The marketplace does not compare the live listing with the price your brand decided on. That comparison is your job.</p>
@@ -212,6 +219,7 @@
             <li><strong>Claude checks Flipkart and Myntra.</strong> Same comparison, same price sheet.</li>
             <li><strong>Claude builds one dashboard and flags it on Slack.</strong> All three marketplaces in one view, with any big change from our pricing highlighted for the team.</li>
           </ol>
+          <p>Nobody presses a button for any of this. ChatGPT and Claude each run on their own schedule, with ChatGPT first so its Amazon results are waiting in Notion when Claude starts. The only human step is fixing what the Slack alert points to.</p>
           <div class="table-wrap">
             <table>
               <thead><tr><th scope="col">Marketplace</th><th scope="col">Checked by</th><th scope="col">Results go to</th></tr></thead>
@@ -254,6 +262,10 @@
               <p>Compare each live listing with your finalised pricing: the selling price, the MRP, the tags or badges shown on the listing, and the coupons or offers attached to it. Flag only the big changes, so the team sees what needs fixing first.</p>
             </details>
             <details>
+              <summary>Does anyone have to run the tracker every day?</summary>
+              <p>No. ChatGPT and Claude each run on a schedule. ChatGPT checks Amazon first and writes into Notion, then Claude picks it up, checks Flipkart and Myntra, and posts the alert on Slack. If ChatGPT's results are missing, Claude says so in the alert instead of using old data as new.</p>
+            </details>
+            <details>
               <summary>What tools does this setup use?</summary>
               <p>Four tools and one sheet: Notion as the shared workspace, ChatGPT for Amazon, Claude for Flipkart, Myntra and the dashboard, and Slack to alert the team. The finalised pricing sheet is the source of truth every listing is compared against.</p>
             </details>
@@ -267,7 +279,7 @@
 
           <section class="post-cta" aria-labelledby="cta-title">
             <h2 id="cta-title">Selling on more than one marketplace?</h2>
-            <p>Tell me which marketplaces you sell on and how many listings you have. On a free 30-minute call we can look at how to keep your prices in check.</p>
+            <p>Start with the <a href="/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/" style="color:var(--lemon)">free setup guide</a>. If you want help setting it up for your brand, tell me which marketplaces you sell on and how many listings you have, and we can go through it on a free 30-minute call.</p>
             <div class="btn-row">
               <a class="btn btn--lemon" href="/#book">Book a free 30-min call</a>
               <a class="btn btn--secondary" href="/#query">Send a query</a>

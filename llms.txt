@@ -8,6 +8,7 @@
 
 ## Blog posts
 - [How we track prices on Amazon, Flipkart and Myntra every day with Notion, ChatGPT and Claude](https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/): a daily marketplace price check where ChatGPT checks 106 Amazon listings and writes results into Notion, and Claude checks Flipkart and Myntra and flags big changes on a Slack dashboard. Includes a 41-second video and transcript.
+- [Setup guide: automatic marketplace price tracker](https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/): the Notion AI Task Queue structure, the ChatGPT and Claude instructions, scheduling, and what counts as a big change.
 
 ## Contact
 - Book a call: https://tinylaunchmachine.com/#book

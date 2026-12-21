@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Setup Guide: Automatic Amazon, Flipkart &amp; Myntra Price Tracker (Notion + ChatGPT + Claude)</title>
+  <meta name="description" content="Step-by-step setup for a marketplace price tracker that runs on its own: the Notion task queue, the ChatGPT and Claude instructions, scheduling and Slack alerts.">
+  <meta name="author" content="Kaushal Sharma">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tiny Launch Machine">
+  <meta property="og:title" content="Setup guide: automatic marketplace price tracker">
+  <meta property="og:description" content="The Notion structure and the exact ChatGPT and Claude instructions we use to check Amazon, Flipkart and Myntra listings every day.">
+  <meta property="og:url" content="https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/">
+  <meta property="og:image" content="https://tinylaunchmachine.com/assets/blog/marketplace-price-tracker-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:modified_time" content="2026-12-21">
+  <meta property="article:author" content="Kaushal Sharma">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/logo/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/logo/monogram-favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <script src="/main.js?v=4" defer></script>
+
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "HowTo",
+   "@id": "https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/#howto",
+   "name": "How to set up an automatic marketplace price tracker with Notion, ChatGPT and Claude",
+   "description": "A daily, scheduled check of Amazon, Flipkart and Myntra listings against your final price sheet, with alerts on Slack.",
+   "tool": [
+    {
+     "@type": "HowToTool",
+     "name": "Notion"
+    },
+    {
+     "@type": "HowToTool",
+     "name": "ChatGPT"
+    },
+    {
+     "@type": "HowToTool",
+     "name": "Claude"
+    },
+    {
+     "@type": "HowToTool",
+     "name": "Slack"
+    }
+   ],
+   "supply": [
+    {
+     "@type": "HowToSupply",
+     "name": "Final price sheet"
+    },
+    {
+     "@type": "HowToSupply",
+     "name": "List of marketplace listings"
+    }
+   ],
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Set up Notion as the shared brain with an AI Task Queue",
+     "url": "https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/#step1"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Give ChatGPT the Amazon instructions and schedule it",
+     "url": "https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/#step2"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Schedule Claude to read Notion, check Flipkart and Myntra, and post on Slack",
+     "url": "https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/#step3"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Decide what counts as a big change",
+     "url": "https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/#big"
+    }
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "Setup guide: an automatic marketplace price tracker with Notion, ChatGPT and Claude",
+   "datePublished": "2026-12-21",
+   "dateModified": "2026-12-21",
+   "inLanguage": "en-IN",
+   "mainEntityOfPage": "https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/",
+   "image": "https://tinylaunchmachine.com/assets/blog/marketplace-price-tracker-og.png",
+   "author": {
+    "@type": "Person",
+    "@id": "https://tinylaunchmachine.com/#kk",
+    "name": "Kaushal Sharma",
+    "sameAs": [
+     "https://www.linkedin.com/in/kaushal-sharma-3a0737102/",
+     "https://www.instagram.com/kk_noticed.in/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://tinylaunchmachine.com/#org",
+    "name": "Tiny Launch Machine",
+    "url": "https://tinylaunchmachine.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://tinylaunchmachine.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://tinylaunchmachine.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Marketplace price tracking",
+     "item": "https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Setup guide"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I do this with only Claude or only ChatGPT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if one tool can open all your marketplace pages. We split it because Claude couldn't open Amazon pages in our setup. Notion still helps as the place the results and instructions live."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it change anything on my listings?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Both AIs are told to only read pages. The team makes the fixes in the seller panels after the Slack alert."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many listings can it handle?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We run it on 106 Amazon listings plus our Flipkart and Myntra listings. More listings just make each run take longer, so leave enough time between ChatGPT's run and Claude's."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a class="nav__logo" href="/" aria-label="Tiny Launch Machine home">
+        <picture>
+          <source media="(max-width: 359px)" srcset="/assets/logo/monogram-favicon.svg">
+          <source media="(prefers-color-scheme: dark)" srcset="/assets/logo/logo-on-dark-transparent.svg">
+          <img src="/assets/logo/logo-on-light-transparent.svg" alt="Tiny Launch Machine" width="1047" height="425">
+        </picture>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="/#route">Route</a>
+        <a href="/#proof">Proof</a>
+        <a href="/#sourcing">Sourcing</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="/#book">Book a call</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="wrap crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/marketplace-price-tracking-notion-chatgpt-claude/">Marketplace price tracking</a></li>
+        <li aria-current="page">Setup guide</li>
+      </ol>
+    </nav>
+
+    <article class="wrap post">
+      <header class="post__head">
+        <h1 class="post__title">Setup guide: an automatic marketplace price tracker with Notion, ChatGPT and Claude</h1>
+        <p class="post__meta">
+          <span>By <strong>Kaushal Sharma (KK)</strong>, Founder &amp; CEO of Travel Likes Me</span>
+          <span>Published <time datetime="2026-12-21">21 Dec 2026</time></span>
+          <span>Last updated <time datetime="2026-12-21">21 Dec 2026</time></span>
+          <span>10 min setup read</span>
+        </p>
+      </header>
+
+      <div class="prose">
+        <div class="answer">
+          <p class="label">What you'll build</p>
+          <p>A tracker that checks your Amazon, Flipkart and Myntra listings against your own price sheet every day, on its own. ChatGPT checks Amazon and writes the results into Notion. Claude reads them, checks Flipkart and Myntra, builds one dashboard and posts the big changes on Slack. Nobody has to start it.</p>
+        </div>
+
+        <p>This is the setup we run at Travel Likes Me for 106 Amazon listings plus our Flipkart and Myntra listings. If you haven't read it yet, the <a href="/blog/marketplace-price-tracking-notion-chatgpt-claude/">main post</a> explains why we built it. This page is the how.</p>
+
+        <h2 id="need">What do you need before you start?</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">What</th><th scope="col">Used for</th></tr></thead>
+            <tbody>
+              <tr><td>Your final price sheet</td><td>The source of truth: price, MRP, planned tags and coupons for every listing</td></tr>
+              <tr><td>Notion</td><td>The shared "second brain" both AIs read and write</td></tr>
+              <tr><td>ChatGPT (a plan with scheduled tasks and web browsing)</td><td>Checking Amazon product pages</td></tr>
+              <tr><td>Claude (with Notion and Slack connected, and scheduled tasks)</td><td>Flipkart, Myntra, the dashboard and the alert</td></tr>
+              <tr><td>Slack</td><td>Where the team sees what to fix</td></tr>
+              <tr><td>Your list of listings</td><td>Every Amazon ASIN and the Flipkart and Myntra links, with product and variant names</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Why split it this way? In our setup Claude's browser can't open Amazon product pages, and ChatGPT can. So ChatGPT takes Amazon and Claude takes everything else.</p>
+
+        <h2 id="step1">Step 1: How do you set up Notion as the shared brain?</h2>
+        <p>Make one page, for example <strong>"Shared Brain"</strong>. At the top, write the rules both AIs follow. Ours are:</p>
+        <ol>
+          <li>Before starting any work, read this page.</li>
+          <li>If you can't do a step, add a task to the AI Task Queue for the other AI, with Status = Open and a clear request.</li>
+          <li>If you see an Open task addressed to you, do it, write the answer in Result, and update Status.</li>
+          <li>Always write the date and which AI wrote it.</li>
+        </ol>
+        <p>Under the rules, add an inline database called <strong>AI Task Queue</strong> with these columns:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Values</th></tr></thead>
+            <tbody>
+              <tr><td>Task</td><td>Title</td><td>Short name of the job</td></tr>
+              <tr><td>From</td><td>Select</td><td>Claude, ChatGPT, you</td></tr>
+              <tr><td>To</td><td>Select</td><td>Claude, ChatGPT, you</td></tr>
+              <tr><td>Status</td><td>Select</td><td>Open, In progress, Done</td></tr>
+              <tr><td>Request</td><td>Text</td><td>What exactly to do</td></tr>
+              <tr><td>Result</td><td>Text</td><td>The answer, with date and time</td></tr>
+              <tr><td>Project</td><td>Select</td><td>Optional, to group tasks</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Then create one row in it: <strong>"DAILY: Check all Amazon listings"</strong>, From = Claude, To = ChatGPT, Status = Open. This is a standing task, so it never gets set to Done. Inside that row's page, add a child page called <strong>"Amazon results (latest)"</strong>. That is where ChatGPT writes every run.</p>
+
+        <h2 id="step2">Step 2: What instructions does ChatGPT get?</h2>
+        <p>Put the instructions inside the Notion task page itself, followed by a table of your ASINs (number, ASIN, product, variant). Keeping them in Notion means you change the list in one place. Here is the core of ours, which you can copy and adapt:</p>
+        <pre class="code"><code>Read-only. Don't buy, add to cart, sign in or change anything.
+If a value is not on the page, write "Missing". Never guess.
+
+For each ASIN in the table below, open amazon.in/dp/ASIN and record:
+1. Price: the selling price, as a plain number (1199, not ₹1,199.00)
+2. MRP: the crossed-out M.R.P., plain number. Empty if none
+3. Buyable: Yes if there is an Add to Cart or Buy Now button for THIS ASIN
+4. Same ASIN: Yes, or "No → &lt;ASIN it opened&gt;" if Amazon redirects
+5. Deal badge: exactly as shown, or "None"
+6. Amazon's Choice: Yes or No
+7. Coupon: the clip coupon text, or "None" (ignore bank/card offers)
+8. Rating and ratings count
+9. Note: anything odd (wrong title or image, page error, other seller)
+
+Refresh, never add. Replace everything on the page
+"Amazon results (latest)" with:
+- First line: Checked by ChatGPT on &lt;date&gt; at &lt;time&gt;. &lt;N&gt; of &lt;total&gt; checked.
+- One table: | ASIN | Price | MRP | Buyable | Same ASIN | Deal badge |
+  Amazon's Choice | Coupon | Rating | Ratings count | Note |
+- A list of any ASIN you could not open, and why.
+Then set this task's Result to: Last run &lt;date time&gt;, &lt;N&gt;/&lt;total&gt; checked.
+Leave Status = Open.</code></pre>
+        <p>In ChatGPT, create a <strong>scheduled task</strong> that runs every day with a short prompt: "Open the Notion task 'DAILY: Check all Amazon listings' and follow its instructions exactly." ChatGPT needs Notion connected so it can read the task and write the results.</p>
+
+        <h2 id="step3">Step 3: What does Claude do, and when?</h2>
+        <p>Schedule Claude to run about 90 minutes after ChatGPT, so the Amazon results are already waiting. Claude's instructions:</p>
+        <pre class="code"><code>1. Open Notion page "Amazon results (latest)".
+   Use it only if its first line is dated today. If it isn't,
+   keep the last known Amazon values and say "Amazon not refreshed"
+   in the alert.
+2. Open each Flipkart and Myntra listing and record the same fields:
+   price, MRP, buyable, tags or badges, coupons.
+3. Compare every listing (all three marketplaces) with the
+   final price sheet.
+4. Update the dashboard: one row per listing, with marketplace,
+   live price, MRP, sheet price and what is wrong.
+5. Post on Slack only the big changes, each with what it should be,
+   e.g. "Myntra · 44L bag · MRP ₹14,999 · should be ₹8,999".</code></pre>
+
+        <h2 id="big">What counts as a "big change"?</h2>
+        <p>You decide, and you write it into Claude's instructions so the alert stays short. A sensible start:</p>
+        <ul>
+          <li>Selling price different from the sheet by more than a set amount or percentage you choose.</li>
+          <li>MRP different from the sheet at all, since it changes the discount shoppers see.</li>
+          <li>A listing that is not buyable, or redirects to another variant.</li>
+          <li>A planned coupon or sale tag that is missing, or one you didn't plan.</li>
+        </ul>
+        <p>Everything else stays on the dashboard but out of the Slack message.</p>
+
+        <h2 id="auto">How does it run without anyone?</h2>
+        <ol class="steps">
+          <li><strong>ChatGPT's scheduled task fires</strong> and checks every Amazon listing.</li>
+          <li><strong>It overwrites the Notion results page</strong> and updates the task's Result.</li>
+          <li><strong>Claude's scheduled task fires</strong> about 90 minutes later and reads Notion.</li>
+          <li><strong>Claude checks Flipkart and Myntra</strong> and compares everything with the sheet.</li>
+          <li><strong>Claude updates the dashboard and posts on Slack.</strong> The team fixes what's flagged.</li>
+        </ol>
+
+        <h2 id="tips">What did we learn running it?</h2>
+        <ul>
+          <li><strong>Overwrite, don't append.</strong> Notion only holds today's results; history lives in the dashboard. Otherwise the AIs end up reading old rows.</li>
+          <li><strong>Always check the date line.</strong> Sometimes a run fails or checks nothing. Claude only uses Amazon data dated today, and says so in the alert when it isn't.</li>
+          <li><strong>Write "Missing", never a guess.</strong> A blank you can see beats a wrong price you trust.</li>
+          <li><strong>Keep the instructions in Notion, not in the chat prompt.</strong> Adding a new listing is then one row, not a new prompt.</li>
+        </ul>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq-inline">
+          <details>
+            <summary>Can I do this with only Claude or only ChatGPT?</summary>
+            <p>Yes, if one tool can open all your marketplace pages. We split it because Claude couldn't open Amazon pages in our setup. Notion still helps as the place the results and instructions live.</p>
+          </details>
+          <details>
+            <summary>Does it change anything on my listings?</summary>
+            <p>No. Both AIs are told to only read pages. The team makes the fixes in the seller panels after the Slack alert.</p>
+          </details>
+          <details>
+            <summary>How many listings can it handle?</summary>
+            <p>We run it on 106 Amazon listings plus our Flipkart and Myntra listings. More listings just make each run take longer, so leave enough time between ChatGPT's run and Claude's.</p>
+          </details>
+        </div>
+
+        <section class="post-cta" aria-labelledby="cta-title">
+          <h2 id="cta-title">Want it set up for your brand?</h2>
+          <p>If you'd rather not build it yourself, tell me which marketplaces you sell on and how many listings you have, and we can go through it on a free 30-minute call.</p>
+          <div class="btn-row">
+            <a class="btn btn--lemon" href="/#book">Book a free 30-min call</a>
+            <a class="btn btn--secondary" href="/#query">Send a query</a>
+          </div>
+        </section>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="/assets/logo/logo-on-dark-transparent.svg">
+          <img class="footer__logo" src="/assets/logo/logo-on-light-transparent.svg" alt="Tiny Launch Machine" width="1047" height="425" loading="lazy">
+        </picture>
+        <p class="small muted footer__bio">Kaushal Sharma, Founder &amp; CEO of Travel Likes Me. Has taken products from zero to one several times, and knows what to do and what not to do. Helps founders launch and scale.</p>
+      </div>
+      <ul class="footer__links">
+        <li><span class="label">Email</span><a class="quiet" href="mailto:contact@travellikesme.com">contact@travellikesme.com</a></li>
+        <li><span class="label">LinkedIn</span><a class="quiet" href="https://www.linkedin.com/in/kaushal-sharma-3a0737102/" target="_blank" rel="noopener">Kaushal Sharma</a></li>
+        <li><span class="label">Instagram</span><a class="quiet" href="https://www.instagram.com/kk_noticed.in/" target="_blank" rel="noopener">@kk_noticed.in</a></li>
+        <li><span class="label">Blog</span><a class="quiet" href="/blog/">Read the blog</a></li>
+        <li><span class="label">Based in</span>India</li>
+      </ul>
+    </div>
+    <div class="wrap footer__bottom small muted">
+      <p>© <span data-year>2026</span> Tiny Launch Machine</p>
+      <p><a class="quiet" href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <div class="mbar" aria-label="Quick contact">
+    <a class="btn btn--primary" href="/#book">Book a call</a>
+    <a class="btn btn--secondary" href="https://wa.me/919836566665?text=Hi%20KK%2C%20I%20read%20your%20price%20tracker%20setup%20guide" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</body>
+</html>

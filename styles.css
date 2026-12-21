@@ -603,3 +603,5 @@ mark { background: var(--lemon); color: var(--on-lemon); padding: 0 0.08em; }
   .post__layout { gap: var(--s6); }
   .reel { max-width: 300px; }
 }
+.prose pre.code { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s4); overflow-x: auto; margin: 0 0 var(--s5); }
+.prose pre.code code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
