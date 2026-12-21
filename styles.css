@@ -542,7 +542,7 @@ mark { background: var(--lemon); color: var(--on-lemon); padding: 0 0.08em; }
 .prose strong { font-weight: 600; }
 @media (min-width: 768px) { .prose h2 { font-size: 34px; } }
 
-.answer { border-left: 4px solid var(--lemon); background: var(--paper-2); padding: var(--s5); border-radius: 0 var(--r-md) var(--r-md) 0; margin: 0 0 var(--s6); }
+.answer { border: 1.5px solid var(--ink); background: var(--paper-2); padding: var(--s5); border-radius: var(--r-md); margin: 0 0 var(--s6); }
 .answer .label { margin-bottom: var(--s2); }
 .answer p { margin: 0; font-size: 18px; }
 
