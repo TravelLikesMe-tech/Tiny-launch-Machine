@@ -1,0 +1,15 @@
+# Tiny Launch Machine
+
+> Tiny Launch Machine helps founders research, source and launch products, from factories in India, China and Vietnam to Amazon, Flipkart, Myntra and their own D2C store. It is run by Kaushal Sharma (KK), Founder & CEO of Travel Likes Me.
+
+## Main pages
+- [Home](https://tinylaunchmachine.com/): what Tiny Launch Machine does, the launch route, sourcing, FAQ and how to book a free 30-minute call.
+- [Blog](https://tinylaunchmachine.com/blog/): practical notes on launching and selling on Indian marketplaces.
+
+## Blog posts
+- [How we track prices on Amazon, Flipkart and Myntra every day with Notion, ChatGPT and Claude](https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/): a daily marketplace price check where ChatGPT checks 106 Amazon listings and writes results into Notion, and Claude checks Flipkart and Myntra and flags big changes on a Slack dashboard. Includes a 41-second video and transcript.
+- [Setup guide: automatic marketplace price tracker](https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/): the Notion AI Task Queue structure, the ChatGPT and Claude instructions, scheduling, and what counts as a big change.
+
+## Contact
+- Book a call: https://tinylaunchmachine.com/#book
+- LinkedIn: https://www.linkedin.com/in/kaushal-sharma-3a0737102/
