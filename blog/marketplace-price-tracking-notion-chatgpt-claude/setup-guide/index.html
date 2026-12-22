@@ -89,7 +89,7 @@
     {
      "@type": "HowToStep",
      "position": 3,
-     "name": "Schedule Claude to read Notion, check Flipkart and Myntra, post on Slack, then clear the Notion results",
+     "name": "Schedule Claude to read Notion, check Flipkart and Myntra, and post on Slack",
      "url": "https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/#step3"
     },
     {
@@ -319,10 +319,9 @@ Leave Status = Open.</code></pre>
    two months of daily rows and drop anything older.
 5. Post on Slack only the big changes, each with what it should be,
    e.g. "Myntra · 44L bag · MRP ₹14,999 · should be ₹8,999".
-6. Once the dashboard is saved, clear "Amazon results (latest)":
-   delete yesterday's rows and leave one line,
-   "Read and cleared by Claude on [date]".</code></pre>
-        <p>Step 6 keeps Notion light. The Amazon data has already moved into the dashboard, which holds two months of history, so there is no reason to keep a copy in Notion too. It also means ChatGPT always writes onto an empty page, and an empty page tells Claude straight away that a run didn't happen.</p>
+6. In Notion, change only the task's Result line. Never add
+   pages, tables or old text there.</code></pre>
+        <p>This keeps Notion light. ChatGPT writes over the same results page every day, so it only ever holds the latest run. The history lives in the dashboard, which keeps about two months and drops the oldest days, so the file stays small enough for Claude to read.</p>
 
         <h2 id="big">What counts as a "big change"?</h2>
         <p>You decide, and you write it into Claude's instructions so the alert stays short. A sensible start:</p>
@@ -341,12 +340,11 @@ Leave Status = Open.</code></pre>
           <li><strong>Claude's scheduled task fires</strong> about 90 minutes later and reads Notion.</li>
           <li><strong>Claude checks Flipkart and Myntra</strong> and compares everything with the sheet.</li>
           <li><strong>Claude updates the dashboard and posts on Slack.</strong> The team fixes what's flagged.</li>
-          <li><strong>Claude clears the Notion results page,</strong> ready for the next run. The dashboard keeps the last two months.</li>
         </ol>
 
         <h2 id="tips">What did we learn running it?</h2>
         <ul>
-          <li><strong>Clear Notion once it's read.</strong> Notion only holds the latest run, and Claude deletes it after copying it into the dashboard. History lives in the dashboard (two months), so Notion doesn't fill up and the AIs never read old rows.</li>
+          <li><strong>Overwrite, don't append.</strong> Notion only holds the latest run; the history lives in the dashboard, which keeps about two months. Notion never fills up, and the AIs never read old rows.</li>
           <li><strong>Always check the date line.</strong> Sometimes a run fails or checks nothing. Claude only uses Amazon data dated today, and says so in the alert when it isn't.</li>
           <li><strong>Write "Missing", never a guess.</strong> A blank you can see beats a wrong price you trust.</li>
           <li><strong>Keep the instructions in Notion, not in the chat prompt.</strong> Adding a new listing is then one row, not a new prompt.</li>
