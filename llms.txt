@@ -11,7 +11,7 @@
 - [Setup guide: automatic marketplace price tracker](https://tinylaunchmachine.com/blog/marketplace-price-tracking-notion-chatgpt-claude/setup-guide/): the Notion AI Task Queue structure, the ChatGPT and Claude instructions, scheduling, and what counts as a big change.
 
 ## Travel
-- [Switzerland by train: Glacier Express + Bernina Express itinerary with maps](https://tinylaunchmachine.com/blog/switzerland-glacier-express-bernina-express-itinerary/): We did the Glacier Express from Zermatt to St. Moritz (about 8 hours, lunch at your seat) and the next day the Bernina Express from St. Moritz to Tirano in Italy (about 2 hours 15 minutes). Before that: one day in Zurich and three around Zermatt. Honestly, both trains are worth it. Includes route maps, a day-by-day table, booking rules checked 31 December 2026 and a 42-second video.
+- [Switzerland by train: Glacier Express + Bernina Express itinerary with maps](https://tinylaunchmachine.com/blog/switzerland-glacier-express-bernina-express-itinerary/): We did the Glacier Express from Zermatt to St. Moritz (about 8 hours, lunch at your seat) and the next day the Bernina Express from St. Moritz to Tirano in Italy (about 2 hours 15 minutes). We stayed one night in Zurich, three in Täsch for Zermatt, and one in St. Moritz. Honestly, both trains are worth it. Includes route maps, a day-by-day table, booking rules checked 31 December 2026 and a 42-second video.
 
 ## Contact
 - Book a call: https://tinylaunchmachine.com/#book
